@@ -1,12 +1,15 @@
-// Emberwing Courier entry (Node 22, standard library only): the game is this
-// directory's game/ folder, plain static files a desktop browser loads
-// offline (game/index.html and its ES modules, no library, no network).
-// This program hands it in: it copies game/ and screenshots/ from beside
-// this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library.
-//
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Emberwing Courier — a golden-hour mail flight over a river valley.
+// You pilot a little biplane through six glowing rings, scoop up parachute
+// parcels, mind the northwest wind and your fuel, then grease the landing
+// on the home strip for a three-star score.
+// The playable game lives in game/ as plain static files (index.html plus
+// ES modules under game/src/), so a desktop browser runs it fully offline.
+// This entry program packages that folder together with screenshots/ into
+// the output directory and writes dossier.json for the judges.
+// Local test: MAKEFUN_OUTPUT_DIR=out node main.ts
+const GAME_TITLE = 'Emberwing Courier';
+const GAME_TAGLINE = 'Six rings, golden parcels, one home strip.';
+console.log(`${GAME_TITLE}: ${GAME_TAGLINE}`);
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
